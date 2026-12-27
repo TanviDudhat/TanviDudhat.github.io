@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanvi Dudhat | Machine Learning Engineer and Data Scientist</title>
+<meta name="description" content="Portfolio of Tanvi Dudhat, a Data Science graduate pursuing a Master of Applied AI at Deakin University. LLM fine-tuning, AI backend, NLP and data projects.">
+<meta name="theme-color" content="#14101F">
+<link rel="canonical" href="https://tanvidudhat.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tanvidudhat.github.io/">
+<meta property="og:title" content="Tanvi Dudhat | Machine Learning Engineer and Data Scientist">
+<meta property="og:description" content="Data Science graduate pursuing a Master of Applied AI at Deakin University. LLM fine-tuning, AI backend, NLP and data projects.">
+<meta property="og:image" content="https://tanvidudhat.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tanvi Dudhat, Machine Learning Engineer and Data Scientist, beside a field of stars">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/galaxy.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#home">Tanvi Dudhat</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Tanvi Dudhat</h1>
+      <p class="role">Machine Learning Engineer | Data Scientist</p>
+      <p class="intro">I build models, and I make the software around them reliable.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Projects</a>
+        <a class="btn" href="assets/Tanvi_Dudhat_Resume.pdf" download>Resume</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <picture>
+        <source type="image/webp" srcset="assets/img/tanvi-480.webp 480w, assets/img/tanvi.webp 768w" sizes="(max-width: 760px) 240px, 380px">
+        <img src="assets/img/tanvi.jpg" width="768" height="960" fetchpriority="high" alt="Tanvi Dudhat, wearing glasses and a rose-coloured knit top">
+      </picture>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <p class="lead">I'm a Data Science graduate pursuing a Master of Applied AI at Deakin University. I enjoy building models and making the software around them reliable.</p>
+      <p>In an industry capstone, I worked on the backend of an AI assessment tool. Right now I'm fine-tuning a small language model to pull structured data out of invoices. I'm comfortable with Python, SQL, NLP and Power BI.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="split">
+      <div>
+        <h3>Software Engineer, AI Backend</h3>
+        <p class="sub">InnovAIte, Deakin University <span class="tag">Industry Capstone</span></p>
+        <p>Project: Artificial Assessment Intelligence for Educators (AAIE)</p>
+        <ul class="points">
+          <li>I built a provider failover so the evaluation service keeps running when the main AI provider stops responding. I checked it with live integration tests and an automated regression suite.</li>
+          <li>I wrote end-to-end tests for the evaluation pipeline, with a mock provider simulating failures across response formats.</li>
+          <li>I found and refactored an older code path that skipped the shared AI-provider client, without changing its behaviour.</li>
+          <li>I set up CI checks for tests, import boundaries and code coverage so the same problem could not slip back in.</li>
+          <li>I went through several rounds of peer code review. All of the work was approved and merged into the production codebase.</li>
+        </ul>
+      </div>
+      <figure class="panel failover" id="failover" data-state="up">
+        <h4>What provider failover does</h4>
+        <svg viewBox="0 0 400 250" role="img" aria-labelledby="fo-title">
+          <title id="fo-title">Requests go from the evaluation service to the primary AI provider. If the primary is down, they go to the backup provider.</title>
+          <path class="wire to-primary" d="M130 125 L270 60"/>
+          <path class="wire to-backup" d="M130 125 L270 190"/>
+          <g class="dots p"><circle r="5"/><circle r="5"/><circle r="5"/></g>
+          <g class="dots b"><circle r="5"/><circle r="5"/><circle r="5"/></g>
+          <g class="node"><rect x="8" y="95" width="122" height="60" rx="14"/><text x="69" y="121">Evaluation</text><text x="69" y="140">service</text></g>
+          <g class="node primary-node"><rect x="270" y="30" width="122" height="60" rx="14"/><text x="331" y="56">Primary</text><text class="status s-up" x="331" y="76">Running</text><text class="status s-down" x="331" y="76">Down</text></g>
+          <g class="node backup-node"><rect x="270" y="160" width="122" height="60" rx="14"/><text x="331" y="186">Backup</text><text class="status s-up" x="331" y="206">Standing by</text><text class="status s-down" x="331" y="206">Taking requests</text></g>
+        </svg>
+        <button class="btn js-only" type="button" id="fo-btn">Take down the primary</button>
+        <p class="live" id="fo-msg" role="status">Requests are going to the primary provider.</p>
+        <figcaption>Simplified illustration</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="feature-head">
+      <h3>Invoice Field Extraction with a Fine-Tuned LLM <span class="tag">In Progress</span></h3>
+      <p class="lead">I fine-tuned Qwen2.5-0.5B with LoRA to turn noisy invoice text into JSON with seven fields, using a free Colab T4 GPU. On 1,000 invoices in layouts it had never seen, it got all seven fields right on 748. The two-shot baseline managed 8.</p>
+      <p class="links"><a class="btn" href="https://tanvidudhat.github.io/invoice-extraction-llm/">Project page</a> <a class="btn" href="https://github.com/TanviDudhat/invoice-extraction-llm">Code on GitHub</a></p>
+    </div>
+
+    <div class="panel explorer" id="explorer">
+      <h4>Results explorer</h4>
+      <div class="explore-grid js-only">
+        <div>
+          <div class="seg" role="group" aria-label="Data set">
+            <button type="button" data-set="test" aria-pressed="true">Test</button>
+            <button type="button" data-set="dev" aria-pressed="false">Development</button>
+          </div>
+          <div class="seg" role="group" aria-label="Model">
+            <button type="button" data-model="base" aria-pressed="false">Two-shot baseline</button>
+            <button type="button" data-model="sft" aria-pressed="true">SFT (LoRA)</button>
+            <button type="button" data-model="dpo" aria-pressed="false">DPO run 2</button>
+          </div>
+          <div role="status">
+            <p class="score"><strong id="ex-n">748</strong> of 1,000 invoices with all seven fields correct</p>
+            <p>Average F1: <strong id="ex-f1">0.93</strong></p>
+            <p id="ex-note">On layouts the model had never seen, fine-tuning took the count from 8 to 748.</p>
+          </div>
+        </div>
+        <div class="stars">
+          <canvas id="stars" aria-hidden="true"></canvas>
+          <p class="hint">1,000 stars, one per invoice. The number lit is the real score. Which stars light up is random.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>All seven fields correct (out of 1,000) and average F1</caption>
+          <thead>
+            <tr><td></td><th scope="colgroup" colspan="2">Test</th><th scope="colgroup" colspan="2">Development</th></tr>
+            <tr><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">F1</th><th scope="col">Correct</th><th scope="col">F1</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Two-shot baseline</th><td>8</td><td>0.77</td><td>0</td><td>0.74</td></tr>
+            <tr><th scope="row">SFT (LoRA)</th><td>748</td><td>0.93</td><td>824</td><td>0.98</td></tr>
+            <tr><th scope="row">DPO run 2</th><td>748</td><td>0.93</td><td>850</td><td>0.99</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caveat">The invoices are synthetic (FATURA dataset), so these scores don't tell you how the model would do on real ones. DPO's gain on the development set did not carry over to the test set, where it tied with SFT.</p>
+    </div>
+
+    <div class="panel extract" id="extract">
+      <h4>From noisy text to seven fields</h4>
+      <div class="extract-grid">
+        <div>
+          <h5>Invoice text</h5>
+          <pre id="noisy"><mark data-f="0">INVOICE ID INV/48-15/207</mark>  Bill to:
+Sample Buyer 14 Example Rd
+<mark data-f="1">Date: 12-Mar-2021</mark>   Tel: +(000)000
+SUB_TOTAL  :  <mark data-f="3">1,240.00 $</mark>
+Discount(0.00%) ( - ) 0.00
+<mark data-f="4">TAX 5.00% 62.00 $</mark>  Note: thank
+you for your business
+<mark data-f="5">TOTAL : 1,302.00 <span data-f="6">$</span></mark></pre>
+        </div>
+        <div>
+          <h5>JSON output</h5>
+          <pre id="json">{
+<span data-o="0">  "invoice_number": "INV/48-15/207",</span>
+<span data-o="1">  "invoice_date": "2021-03-12",</span>
+<span data-o="2">  "due_date": null,</span>
+<span data-o="3">  "subtotal": 1240.0,</span>
+<span data-o="4">  "tax": 62.0,</span>
+<span data-o="5">  "total": 1302.0,</span>
+<span data-o="6">  "currency": "USD"</span>
+}</pre>
+        </div>
+      </div>
+      <p>There is no due date on this invoice, so the right answer is <code>null</code>, not a guess.</p>
+      <div class="row"><button class="btn js-only" type="button" id="ex-play">Play the extraction</button><span class="fine">Illustrative example, not a live model</span></div>
+    </div>
+
+    <div class="panel pipeline">
+      <h4>How I trained and tested it</h4>
+      <img class="wide-only" src="assets/img/pipeline.svg" width="998" height="456" loading="lazy" alt="Pipeline: data prep, two-shot baseline, LoRA SFT, DPO, a check on the development set, then one evaluation on the test set. If DPO does not beat SFT on the development set, it is rerun with fewer steps.">
+      <ol>
+        <li><strong>Data prep.</strong> 10,000 synthetic invoices, split by layout so test templates never appear in training.</li>
+        <li><strong>Baseline.</strong> The base model with two worked examples in the prompt and no training.</li>
+        <li><strong>LoRA SFT.</strong> Supervised fine-tuning on a free Colab T4 GPU.</li>
+        <li><strong>DPO.</strong> Preference tuning on 2,997 pairs. The first run failed, so I reran it with fewer steps.</li>
+        <li><strong>Evaluation.</strong> Exact match on every field, with one run per model on the test set.</li>
+      </ol>
+      <p>I log experiments in MLflow and run 21 parser tests through GitHub Actions. Next step: a serving API and container.</p>
+    </div>
+
+    <h3 class="more">Other projects</h3>
+    <div class="others">
+      <article>
+        <h4>Toxic Comment Classifier</h4>
+        <p>I trained a Multinomial Naive Bayes model on 1,500 CountVectorizer features to flag toxic text. It sits behind a Flask REST API that accepts text, images and audio transcriptions.</p>
+      </article>
+      <article>
+        <h4>Super Store Sales Analysis</h4>
+        <p>I designed an interactive Power BI dashboard for sales, profit and regions, and used statistical analysis to spot patterns and support sales forecasting.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="filters js-only" role="group" aria-label="Filter skills">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="prog" aria-pressed="false">Programming</button>
+      <button type="button" data-filter="llm" aria-pressed="false">LLMs</button>
+      <button type="button" data-filter="ml" aria-pressed="false">ML and NLP</button>
+      <button type="button" data-filter="back" aria-pressed="false">Backend</button>
+      <button type="button" data-filter="data" aria-pressed="false">Data</button>
+    </div>
+    <div class="skills">
+      <div data-group="prog"><h3>Programming and Databases</h3><ul><li>Python</li><li>R</li><li>SQL</li><li>MongoDB</li></ul></div>
+      <div data-group="llm"><h3>LLM and Generative AI</h3><ul><li>LLM Fine-Tuning</li><li>LoRA</li><li>DPO</li><li>Hugging Face (Transformers, PEFT, TRL)</li><li>LLM Evaluation</li><li>LLM APIs</li></ul></div>
+      <div data-group="ml"><h3>Machine Learning and NLP</h3><ul><li>Scikit-Learn</li><li>Natural Language Processing</li><li>Feature Extraction</li><li>Hyperparameter Tuning</li></ul></div>
+      <div data-group="back"><h3>Backend and Testing</h3><ul><li>Flask</li><li>RESTful APIs</li><li>Automated Testing</li><li>End-to-End Testing</li><li>CI/CD</li><li>GitHub Actions</li><li>MLflow</li><li>Git</li></ul></div>
+      <div data-group="data"><h3>Data Analysis and Visualization</h3><ul><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Power BI</li><li>Tableau</li><li>Excel</li><li>Data Cleaning</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education and certifications</h2>
+    <div class="split even">
+      <div>
+        <h3>Master of Applied Artificial Intelligence (Professional)</h3>
+        <p class="sub">Deakin University, Australia</p>
+        <p>Present</p>
+        <ul class="points">
+          <li>I'm pursuing AI-focused subjects, with an average of 80.5/100 across four subjects in Semester 2.</li>
+          <li>I completed the InnovAIte industry capstone (AAIE) in Semester 2, working on the AI backend.</li>
+        </ul>
+        <h3 class="next">Bachelor of Science in Data Science</h3>
+        <p class="sub">Indus University, Ahmedabad, India</p>
+        <p>July 2022 to May 2025</p>
+        <ul class="points">
+          <li>GPA of 9.12/10 in Semester 4.</li>
+          <li>Coursework in statistics, machine learning, optimization, R and Power BI.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul class="points">
+          <li>Google Data Analytics Professional Certificate</li>
+          <li>Databases and SQL for Data Science with Python</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p class="lead">I'm open to ML and data roles. Email is the best way to reach me.</p>
+    <p><a class="mail" href="mailto:tanvip0704@gmail.com">tanvip0704@gmail.com</a></p>
+    <p class="actions">
+      <a class="btn" href="https://github.com/TanviDudhat">GitHub</a>
+      <a class="btn" href="assets/Tanvi_Dudhat_Resume.pdf" download>Download resume (PDF)</a>
+    </p>
+  </section>
+</main>
+<footer><p>Tanvi Dudhat, Ahmedabad, India</p></footer>
+</body>
+</html>
